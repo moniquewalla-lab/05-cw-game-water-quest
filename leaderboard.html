@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Water Quest Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="leaderboard-container">
+        <img id="game-logo" src="img/Water-Mania-logo.png" alt="Water Mania Logo">
+        <!-- Make leaderboard-base scrollable -->
+        <div id="leaderboard-base" style="max-height:calc(100vh - 120px); overflow-y:auto; padding-bottom:16px;">
+            <div style="display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:bold; color:#003366; font-family:'Baskerville',serif; margin-top:24px; margin-bottom:16px;">
+                <img src="img/droplet (leaderboard).png" alt="Droplet" style="height:57px; width:41.45px; margin-right:12px;">
+                LeaderBoard
+                <img src="img/droplet (leaderboard).png" alt="Droplet" style="height:57px; width:41.45px; margin-left:12px;">
+            </div>
+            <!-- Leaderboard content goes here -->
+            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
+                <img src="img/1st place.png" alt="1st Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
+                <span style="margin-left:73px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Jasmine</span>
+                <span style="display:inline-block; width:21px;"></span>
+                <span style="font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">21s</span>
+            </div>
+            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
+                <img src="img/2nd place.png" alt="2nd Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
+                <span style="margin-left:53px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Colby</span>
+                <span style="display:inline-block; width:21px;"></span>
+                <span style="margin-left:40px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">23s</span>
+            </div>
+            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
+                <img src="img/3rd place.png" alt="3rd Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
+                <span style="margin-left:53px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Hope</span>
+                <span style="display:inline-block; width:21px;"></span>
+                <span style="margin-left:40px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">25s</span>
+            </div>
+            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
+                <img src="img/4th place.png" alt="4th Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
+                <span style="margin-left:53px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Hannah</span>
+                <span style="display:inline-block; width:21px;"></span>
+                <span style="margin-left:40px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">36s</span>
+            </div>
+            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
+                <img src="img/5th place.png" alt="5th Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
+                <span style="margin-left:53px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Andrew</span>
+                <span style="display:inline-block; width:21px;"></span>
+                <span style="margin-left:40px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">40s</span>
+            </div>
+        </div>
+        <div id="nav-bar">
+            <div class="nav-item home"><img src="img/home-line.png" alt="Home"></div>
+            <div class="nav-separator"></div>
+            <div class="nav-item leaderboard"><img src="img/leaderboard-fill.png" alt="Leaderboard"></div>
+            <div class="nav-separator"></div>
+            <div class="nav-item profile"><img src="img/profile-line.png" alt="Profile"></div>
+            <div class="nav-separator"></div>
+            <div class="nav-item charitywater"><img src="img/charity_water-line.png" alt="Charity:Water"></div>
+        </div>
+    </div>
+    <script>
+        // Navigation click handlers
+        document.querySelector('.nav-item.home').onclick = function() {
+            window.location.href = 'index.html';
+        };
+        document.querySelector('.nav-item.leaderboard').onclick = function() {
+            window.location.href = 'leaderboard.html';
+        };
+        document.querySelector('.nav-item.profile').onclick = function() {
+            window.location.href = 'profile.html';
+        };
+    </script>
+</body>
+</html>

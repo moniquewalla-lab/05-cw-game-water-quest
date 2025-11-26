@@ -1,0 +1,333 @@
+#profile-content {
+    padding: 20px;
+    padding-bottom: 80px;
+    overflow-y: auto;
+    height: calc(100vh - 80px);
+}
+
+#profile-content h1 {
+    text-align: center;
+    color: #2196F3;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.profile-avatar img {
+    width: 50px;
+    height: 50px;
+    filter: brightness(0) invert(1);
+}
+
+.profile-info h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.profile-level {
+    margin: 5px 0 0 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.stats-section, .achievements-section {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 0;
+    margin-top: 94px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    height: calc(100vh - 200px);
+    position: relative;
+}
+
+.profile-circle {
+    width: 156px;
+    height: 156px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: -78px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #FFD700;
+}
+
+.profile-circle img {
+    width: 156px;
+    height: 156px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.profile-username {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 73px;
+}
+
+.edit-profile {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #2196F3;
+    margin-top: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.edit-profile img {
+    width: 20px;
+    height: 20px;
+}
+
+.profile-divider {
+    width: 172px;
+    margin: 12px auto 0;
+    border: none;
+    border-top: 2px solid #2196F3;
+}
+
+.profile-rank {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 15px;
+}
+
+.rank-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 15px auto 0;
+    width: 100%;
+}
+
+.rank-droplet {
+    display: block;
+    width: 60px;
+    height: auto;
+}
+
+.rank-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    font-weight: bold;
+    color: #FFD700;
+}
+
+.profile-stats-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    gap: 20px;
+}
+
+.profile-stat-item {
+    flex: 1;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.profile-stat-value {
+    margin-top: 5px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.stats-section h3, .achievements-section h3 {
+    margin: 0 0 20px 0;
+    color: #2196F3;
+    font-size: 1.3rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stat-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.achievements-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+
+.achievement-item:not(.locked) {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+}
+
+.achievement-item.locked {
+    opacity: 0.5;
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.achievement-name {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.achievement-desc {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Milestone-related styles */
+.milestone-text {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+/* Milestone container */
+.milestone-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: -15px;
+    position: relative;
+    z-index: 1;
+    padding: 0;
+    margin-left: 0;
+    gap: 20px;
+}
+
+/* Milestone images */
+
+/* Milestone 0 */
+.milestone-image.milestone-0 {
+    width: 38px !important;
+    height: auto;
+    flex-shrink: 0; /* Prevent flex from shrinking the image */
+}
+
+/* Milestone 1 */
+.milestone-image.milestone-1 {
+    width: 38px !important;
+    height: auto;
+    flex-shrink: 0; /* Prevent flex from shrinking the image */
+}
+
+/* Milestone 2 */
+.milestone-image.milestone-2 {
+    width: 38px !important;
+    height: auto;
+    flex-shrink: 0; /* Prevent flex from shrinking the image */
+}
+
+/* Milestone 3 */
+.milestone-image.milestone-3 {
+    width: 38px !important;
+    height: auto;
+    flex-shrink: 0; /* Prevent flex from shrinking the image */
+}
+
+/* Milestone 4 */
+.milestone-image.milestone-4 {
+    width: 38px !important;
+    height: auto;
+    flex-shrink: 0; /* Prevent flex from shrinking the image */
+}
+
+/*Milestone 5 */
+.milestone-image.milestone-5 {
+    width: 38px !important;
+    height: auto;
+    flex-shrink: 0; /* Prevent flex from shrinking the image */
+}
+
+/* Milestone divider line */
+.milestone-divider {
+    width: 312px;
+    margin: -25px auto 0;
+    border: none;
+    border-top: 2px solid #333;
+    position: relative;
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

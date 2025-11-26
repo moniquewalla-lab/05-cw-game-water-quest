@@ -1,143 +1,252 @@
-/* Charity: water Brand Colors & Fonts
-
-Primary Colors:
-- Yellow:     #FFC907
-- Blue:       #2E9DF7
-
-Secondary Colors:
-- Light Blue: #8BD1CB
-- Green:      #4FCB53
-- Orange:     #FF902A
-- Red:        #F5402C
-- Dark Green: #159A48
-- Pink:       #F16061
-
-Fonts:
-- Proxima Nova
-- Avenir
-
-*/
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 30px;
-  background-color: #f0f0f0;
-  color: #333;
-}
-
-.container {
-  max-width: 750px;
-  margin: 50px auto;
-  background-color: #fff;
-  padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-h1 {
-  text-align: center;
-  font-size: 30px;
-  font-weight: bold;
-  margin-bottom: 20px;
-  color: #333;
-}
-
-h1 img {
-  height: 50px;
-  margin-right: 15px;
-  display: block;
-}
-
-.game-instructions {
-  font-size: 18px;
-  margin-bottom: 30px;
-  text-align: center;
-}
-
-.stats {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 30px;
-  background-color: #f5f5f5;
-  padding: 15px 0;
-  border-radius: 8px;
-}
-
-.stats p {
-  margin: 0;
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-}
-
-.game-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+/* ...existing code... */
+#game-container {
+  width: 412px;
+  height: 732px;
   margin: 0 auto;
-  max-width: 500px;
-}
-
-.grid-cell {
-  background-color: #e8e8e8;
-  border-radius: 8px;
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.3s;
+  background: #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-radius: 12px;
   position: relative;
+  top: 40px;
+  background-image: url('img/base.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   overflow: hidden;
 }
 
-.water-can-wrapper {
+/* Add scrollable wrapper for levels */
+#levels-scroll-area {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 70px;
-  height: 70px;
-  /* Ensure the wrapper is properly centered */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 72px); /* subtract nav bar height */
+  overflow-y: auto;
+  padding-bottom: 0; /* remove extra padding */
 }
 
-.water-can {
+#game-logo {
+  display: block;
+  margin: 0 auto;
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Optionally, set a max-width if needed */
+  /* max-width: 80%; */
+}
+
+#nav-bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 4px); /* Slightly inset to avoid clipping */
+  height: 72px;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border-bottom-left-radius: 18px; /* Increased radius */
+  border-bottom-right-radius: 18px; /* Increased radius */
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+  border: 2px solid #007BFF;
+}
+
+.nav-item {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Add this for the home icon container */
+.nav-item.home {
+  flex: none;
+  width: 72px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-item.leaderboard {
+  flex: none;
+  width: 72px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-item.profile {
+  flex: none;
+  width: 72px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-item.charitywater {
+  flex: none;
+  width: 72px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-item img {
+  height: 36px;
+  width: 36px;
+  object-fit: contain;
+}
+
+.nav-separator {
+  width: 2px;
+  height: 100%;
+  background: rgba(0, 123, 255, 0.4);
+  border-radius: 1px;
+  margin: 0 8px;
+  align-self: stretch;
+}
+
+#level1-container,
+#level2-container,
+#level3-container,
+#level4-container,
+#level5-container {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 365px;
+  height: 165px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px 8px rgba(255, 201, 7, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  font-weight: bold;
+  color: #003366;
+  border: 1px solid #FFC907;
+  font-family: 'Baskerville', serif;
+  position: relative;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Adjust top margin for first container */
+#level1-container {
+  margin-top: 150px;
+}
+
+/* Remove absolute positioning from individual containers */
+#level2-container,
+#level3-container,
+#level4-container,
+#level5-container {
+  position: relative;
+  top: 0;
+}
+
+.lock-icon-container {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lock-icon-container img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.level-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('img/water-can.png');
+  background: rgba(255, 239, 181, 0.4);
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#leaderboard-container {
+  width: 412px;
+  height: 732px;
+  margin: 0 auto;
+  background: #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-radius: 12px;
+  position: relative;
+  top: 40px;
+  background-image: url('img/base.png');
   background-size: cover;
-  background-repeat: no-repeat;
   background-position: center;
-  cursor: pointer;
-  border-radius: 50%;
-  animation: popUp 0.5s cubic-bezier(0.17, 0.67, 0.34, 2);
-  transform-origin: center; /* Ensure scaling happens from the center */
+  background-repeat: no-repeat;
+  overflow: hidden;
 }
 
-@keyframes popUp {
-  0% {
-    transform: scale(0.5); /* Start scaling from the center */
-  }
-  100% {
-    transform: scale(1); /* End scaling at full size */
-  }
-}
-
-
-button {
-  background-color: #4CAF50;
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  font-size: 16px;
-  border-radius: 8px;
-  cursor: pointer;
+#leaderboard-container #game-logo {
   display: block;
-  margin: 30px auto 0;
-  transition: background-color 0.2s;
+  margin: 0 auto;
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Optionally, set a max-width if needed */
+  /* max-width: 80%; */
 }
+
+#leaderboard-container #nav-bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 4px); /* Slightly inset to avoid clipping */
+  height: 72px;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border-bottom-left-radius: 18px; /* Increased radius */
+  border-bottom-right-radius: 18px; /* Increased radius */
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+  border: 2px solid #007BFF;
+  z-index: 10; /* Add this line */
+}
+
+#leaderboard-base {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 365px;
+  height: 600px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #FFC907; /* 1px stroke */
+  box-shadow: 0 8px 24px 8px rgba(255, 201, 7, 0.45); /* drop shadow */
+  z-index: 2;
+}
+
+/* Change fill color opacity for leaderboard highlight */
+#leaderboard-base > div[style*="background:#FFC907"] {
+  background: rgba(255, 201, 7, 0.3) !important;
+  border: 2px solid #FFC907;
+  border-radius: 16px;
+  /* ...existing code... */
+}
+
+

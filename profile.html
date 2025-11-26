@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Water Quest Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="profile-content">
+            <div class="stats-section">
+                <div class="profile-circle">
+                    <img src="img/dinosaur.png" alt="Profile Avatar">
+                </div>
+                <div class="profile-username">User Name</div>
+                <div class="edit-profile">
+                    edit profile
+                    <img src="img/pencil.png" alt="Edit">
+                </div>
+                <hr class="profile-divider">
+                <div class="profile-rank">Rank</div>
+                <div class="rank-container">
+                    <img src="img/moving-droplet.png" alt="Droplet" class="rank-droplet">
+                    <div class="rank-number">0</div>
+                </div>
+                <div class="profile-stats-row">
+                    <div class="profile-stat-item">
+                        <div>Fastest Time</div>
+                        <div class="profile-stat-value">0</div>
+                    </div>
+                    <div class="profile-stat-item">
+                        <div>High Score</div>
+                        <div class="profile-stat-value">0</div>
+                    </div>
+                </div>
+                <div class="milestone-text">Milestone Reached</div>
+                <div class="milestone-container">
+                    <img src="img/milestone 0.png" alt="Milestone 0" class="milestone-image milestone-0">
+                    <img src="img/milestone 1.png" alt="Milestone 1" class="milestone-image milestone-1">
+                    <img src="img/milestone 2.png" alt="Milestone 2" class="milestone-image milestone-2">
+                    <img src="img/milestone 3.png" alt="Milestone 3" class="milestone-image milestone-3">
+                    <img src="img/milestone 4.png" alt="Milestone 4" class="milestone-image milestone-4">
+                    <img src="img/milestone 5.png" alt="Milestone 5" class="milestone-image milestone-5">
+                </div>
+                <hr class="milestone-divider">
+            </div>
+        </div>
+
+        <div id="nav-bar">
+            <div class="nav-item home"><img src="img/home-line.png" alt="Home"></div>
+            <div class="nav-separator"></div>
+            <div class="nav-item leaderboard"><img src="img/leaderboard-line.png" alt="Leaderboard"></div>
+            <div class="nav-separator"></div>
+            <div class="nav-item profile"><img src="img/profile-fill.png" alt="Profile"></div>
+            <div class="nav-separator"></div>
+            <div class="nav-item charitywater"><img src="img/charity_water-line.png" alt="Charity:Water"></div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation click handlers
+        document.querySelector('.nav-item.home').onclick = function() {
+            window.location.href = 'index.html';
+        };
+        document.querySelector('.nav-item.leaderboard').onclick = function() {
+            window.location.href = 'leaderboard.html';
+        };
+        document.querySelector('.nav-item.profile').onclick = function() {
+            window.location.href = 'profile.html';
+        };
+        document.querySelector('.nav-item.charitywater').onclick = function() {
+            window.location.href = 'charitywater.html';
+        };
+    </script>
+</body>
+</html>
