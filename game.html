@@ -18,7 +18,7 @@
                 <div class="level-indicator">Level <span id="current-level">1</span></div>
                 <div class="timer">
                     <img src="img/time-line.png" alt="Timer" class="timer-icon">
-                    <span id="time-remaining">2:00</span>
+                    <span id="time-elapsed">0:00</span>
                 </div>
             </div>
 
@@ -28,31 +28,21 @@
                     <span class="score-label">Score:</span>
                     <span class="score-value" id="score">0</span>
                 </div>
-                <div class="score-item">
-                    <span class="score-label">Moves:</span>
-                    <span class="score-value" id="moves">0</span>
-                </div>
             </div>
 
             <!-- Game Canvas/Board -->
             <div class="game-board" id="game-board">
+                <!-- Motivation Display Area -->
+                <div class="motivation-display">
+                    <div class="motivation-text"></div>
+                    <div class="motivation-points"></div>
+                </div>
+                
                 <!-- Game tiles will be dynamically generated here -->
                 <div class="game-placeholder">
                     <img src="img/Water-Mania-logo.png" alt="Game Logo" class="game-logo-small">
                     <p>Game board will load here</p>
                 </div>
-            </div>
-
-            <!-- Game Controls -->
-            <div class="game-controls">
-                <button class="control-button restart-button" onclick="restartLevel()">
-                    <img src="img/restart-line.png" alt="Restart">
-                    Restart
-                </button>
-                <button class="control-button hint-button" onclick="useHint()">
-                    <img src="img/lightbulb-line.png" alt="Hint">
-                    Hint
-                </button>
             </div>
         </div>
 
@@ -74,7 +64,6 @@
                 <div class="win-stats">
                     <p>Score: <span id="final-score">0</span></p>
                     <p>Time: <span id="final-time">0:00</span></p>
-                    <p>Moves: <span id="final-moves">0</span></p>
                 </div>
                 <button class="overlay-button next-button" onclick="nextLevel()">Next Level</button>
                 <button class="overlay-button menu-button" onclick="quitGame()">Back to Menu</button>
@@ -93,5 +82,13 @@
     </div>
 
     <script src="game.js"></script>
+    <script>
+        // Ensure DOM is loaded before initializing game
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                console.log('DOM fully loaded');
+            });
+        }
+    </script>
 </body>
 </html>
