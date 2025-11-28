@@ -5,41 +5,110 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Water Quest Game</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
 </head>
 <body>
     <div id="game-container">
         <div id="levels-scroll-area">
-            <img id="game-logo" src="img/Water-Mania-logo.png" alt="Water Mania Logo">
-            <div id="level1-container">Level 1</div>
-            <div id="level2-container">
-                <div class="level-overlay"></div>
-                Level 2
-                <div class="lock-icon-container">
-                    <img src="img/lock-2-line.png" alt="Lock Icon">
-                </div>
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <img id="game-logo" src="img/Water-Mania-logo.png" alt="Water Mania Logo">
+                <p class="hero-subtitle">Tap the blue, avoid the green!</p>
             </div>
-            <div id="level3-container">
-                <div class="level-overlay"></div>
-                Level 3
-                <div class="lock-icon-container">
-                    <img src="img/lock-2-line.png" alt="Lock Icon">
+
+            <!-- Level Cards -->
+            <div class="levels-container">
+                <div class="level-card unlocked" data-level="1">
+                    <div class="level-badge">
+                        <span class="level-number">1</span>
+                    </div>
+                    <div class="level-info">
+                        <h3>Level 1</h3>
+                        <p class="level-desc">Beginner's Challenge</p>
+                        <div class="level-stats">
+                            <span>⭐ Goal: 20 pts</span>
+                            <span>⏱️ 4s tap rate</span>
+                        </div>
+                    </div>
+                    <div class="level-status">
+                        <span class="play-icon">▶</span>
+                    </div>
                 </div>
-            </div>
-            <div id="level4-container">
-                <div class="level-overlay"></div>
-                Level 4
-                <div class="lock-icon-container">
-                    <img src="img/lock-2-line.png" alt="Lock Icon">
+
+                <div class="level-card locked" data-level="2">
+                    <div class="level-overlay-lock"></div>
+                    <div class="level-badge locked-badge">
+                        <span class="level-number">2</span>
+                    </div>
+                    <div class="level-info">
+                        <h3>Level 2</h3>
+                        <p class="level-desc">Rising Waters</p>
+                        <div class="level-stats">
+                            <span>⭐ Goal: 30 pts</span>
+                            <span>⏱️ 3.5s tap rate</span>
+                        </div>
+                    </div>
+                    <div class="level-status">
+                        <img src="img/lock-2-line.png" alt="Locked" class="lock-icon-small">
+                    </div>
                 </div>
-            </div>
-            <div id="level5-container">
-                <div class="level-overlay"></div>
-                Level 5
-                <div class="lock-icon-container">
-                    <img src="img/lock-2-line.png" alt="Lock Icon">
+
+                <div class="level-card locked" data-level="3">
+                    <div class="level-overlay-lock"></div>
+                    <div class="level-badge locked-badge">
+                        <span class="level-number">3</span>
+                    </div>
+                    <div class="level-info">
+                        <h3>Level 3</h3>
+                        <p class="level-desc">Rapids Rush</p>
+                        <div class="level-stats">
+                            <span>⭐ Goal: 40 pts</span>
+                            <span>⏱️ 3s tap rate</span>
+                        </div>
+                    </div>
+                    <div class="level-status">
+                        <img src="img/lock-2-line.png" alt="Locked" class="lock-icon-small">
+                    </div>
+                </div>
+
+                <div class="level-card locked" data-level="4">
+                    <div class="level-overlay-lock"></div>
+                    <div class="level-badge locked-badge">
+                        <span class="level-number">4</span>
+                    </div>
+                    <div class="level-info">
+                        <h3>Level 4</h3>
+                        <p class="level-desc">Waterfall Frenzy</p>
+                        <div class="level-stats">
+                            <span>⭐ Goal: 50 pts</span>
+                            <span>⏱️ 2.5s tap rate</span>
+                        </div>
+                    </div>
+                    <div class="level-status">
+                        <img src="img/lock-2-line.png" alt="Locked" class="lock-icon-small">
+                    </div>
+                </div>
+
+                <div class="level-card locked" data-level="5">
+                    <div class="level-overlay-lock"></div>
+                    <div class="level-badge locked-badge">
+                        <span class="level-number">5</span>
+                    </div>
+                    <div class="level-info">
+                        <h3>Level 5</h3>
+                        <p class="level-desc">Tsunami Master</p>
+                        <div class="level-stats">
+                            <span>⭐ Goal: 60 pts</span>
+                            <span>⏱️ 2s tap rate</span>
+                        </div>
+                    </div>
+                    <div class="level-status">
+                        <img src="img/lock-2-line.png" alt="Locked" class="lock-icon-small">
+                    </div>
                 </div>
             </div>
         </div>
+        
         <div id="nav-bar">
             <div class="nav-item home"><img src="img/home-fill.png" alt="Home"></div>
             <div class="nav-separator"></div>
@@ -52,6 +121,40 @@
     </div>
     <script src="script.js"></script>
     <script>
+        // Initialize unlocked levels on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const unlockedLevel = parseInt(localStorage.getItem('unlockedLevel') || '1');
+            
+            // Unlock all levels up to and including the unlocked level
+            for (let i = 1; i <= unlockedLevel && i <= 5; i++) {
+                const levelCard = document.querySelector(`.level-card[data-level="${i}"]`);
+                if (levelCard && levelCard.classList.contains('locked')) {
+                    levelCard.classList.remove('locked');
+                    levelCard.classList.add('unlocked');
+                    
+                    // Update the status icon
+                    const statusDiv = levelCard.querySelector('.level-status');
+                    statusDiv.innerHTML = '<span class="play-icon">▶</span>';
+                    
+                    // Remove lock overlay
+                    const overlay = levelCard.querySelector('.level-overlay-lock');
+                    if (overlay) overlay.remove();
+                    
+                    // Update badge
+                    const badge = levelCard.querySelector('.level-badge');
+                    badge.classList.remove('locked-badge');
+                }
+            }
+            
+            // Add click handlers for unlocked levels
+            document.querySelectorAll('.level-card.unlocked').forEach(card => {
+                card.onclick = function() {
+                    const level = this.getAttribute('data-level');
+                    window.location.href = `game.html?level=${level}`;
+                };
+            });
+        });
+        
         // Navigation click handlers
         document.querySelector('.nav-item.home').onclick = function() {
             window.location.href = 'index.html';

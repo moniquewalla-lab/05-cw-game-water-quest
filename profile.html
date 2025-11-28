@@ -10,41 +10,117 @@
 <body>
     <div id="game-container">
         <div id="profile-content">
-            <div class="stats-section">
-                <div class="profile-circle">
+            <!-- Profile Header Card -->
+            <div class="profile-header-card">
+                <div class="profile-avatar-circle">
                     <img src="img/dinosaur.png" alt="Profile Avatar">
                 </div>
-                <div class="profile-username">User Name</div>
-                <div class="edit-profile">
-                    edit profile
+                <h2 class="profile-name">User Name</h2>
+                <button class="edit-profile-btn">
                     <img src="img/pencil.png" alt="Edit">
-                </div>
-                <hr class="profile-divider">
-                <div class="profile-rank">Rank</div>
-                <div class="rank-container">
-                    <img src="img/moving-droplet.png" alt="Droplet" class="rank-droplet">
-                    <div class="rank-number">0</div>
-                </div>
-                <div class="profile-stats-row">
-                    <div class="profile-stat-item">
-                        <div>Fastest Time</div>
-                        <div class="profile-stat-value">0</div>
-                    </div>
-                    <div class="profile-stat-item">
-                        <div>High Score</div>
-                        <div class="profile-stat-value">0</div>
+                    Edit Profile
+                </button>
+            </div>
+
+            <!-- Stats Cards Grid -->
+            <div class="stats-grid">
+                <div class="stat-card rank-card">
+                    <div class="stat-label">Rank</div>
+                    <div class="rank-display">
+                        <img src="img/droplet (leaderboard).png" alt="Droplet" class="rank-droplet-icon">
+                        <span class="rank-value">0</span>
                     </div>
                 </div>
-                <div class="milestone-text">Milestone Reached</div>
-                <div class="milestone-container">
-                    <img src="img/milestone 0.png" alt="Milestone 0" class="milestone-image milestone-0">
-                    <img src="img/milestone 1.png" alt="Milestone 1" class="milestone-image milestone-1">
-                    <img src="img/milestone 2.png" alt="Milestone 2" class="milestone-image milestone-2">
-                    <img src="img/milestone 3.png" alt="Milestone 3" class="milestone-image milestone-3">
-                    <img src="img/milestone 4.png" alt="Milestone 4" class="milestone-image milestone-4">
-                    <img src="img/milestone 5.png" alt="Milestone 5" class="milestone-image milestone-5">
+
+                <div class="stat-card">
+                    <div class="stat-label">Fastest Time</div>
+                    <div class="stat-value">0:00</div>
                 </div>
-                <hr class="milestone-divider">
+
+                <div class="stat-card">
+                    <div class="stat-label">High Score</div>
+                    <div class="stat-value">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Levels Completed</div>
+                    <div class="stat-value">0/5</div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <h3>Level Progress</h3>
+                <div class="progress-bars">
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span>Level 1</span>
+                            <span class="progress-percentage">100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span>Level 2</span>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span>Level 3</span>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span>Level 4</span>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <span>Level 5</span>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Section -->
+            <div class="achievements-section">
+                <h3>Achievements</h3>
+                <div class="achievements-list">
+                    <div class="achievement-badge">
+                        <div class="badge-icon">🏆</div>
+                        <div class="badge-name">First Win</div>
+                    </div>
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">⚡</div>
+                        <div class="badge-name">Speed Demon</div>
+                    </div>
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">🎯</div>
+                        <div class="badge-name">Perfect Score</div>
+                    </div>
+                    <div class="achievement-badge locked">
+                        <div class="badge-icon">💧</div>
+                        <div class="badge-name">Water Master</div>
+                    </div>
+                </div>
             </div>
         </div>
 

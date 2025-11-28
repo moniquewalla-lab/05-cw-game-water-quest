@@ -12,12 +12,9 @@
         <div id="game-content">
             <!-- Game Header -->
             <div class="game-header">
-                <button class="pause-button" onclick="pauseGame()">
-                    <img src="img/pause-line.png" alt="Pause">
-                </button>
                 <div class="level-indicator">Level <span id="current-level">1</span></div>
                 <div class="timer">
-                    <img src="img/time-line.png" alt="Timer" class="timer-icon">
+                    <img src="img/logo_can.png" alt="Charity Water" class="timer-logo">
                     <span id="time-elapsed">0:00</span>
                 </div>
             </div>
@@ -43,16 +40,6 @@
                     <img src="img/Water-Mania-logo.png" alt="Game Logo" class="game-logo-small">
                     <p>Game board will load here</p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Pause Overlay -->
-        <div id="pause-overlay" class="overlay" style="display: none;">
-            <div class="overlay-content">
-                <h2>Game Paused</h2>
-                <button class="overlay-button resume-button" onclick="resumeGame()">Resume</button>
-                <button class="overlay-button restart-overlay-button" onclick="restartLevel()">Restart Level</button>
-                <button class="overlay-button quit-button" onclick="quitGame()">Quit to Menu</button>
             </div>
         </div>
 

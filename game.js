@@ -7,7 +7,6 @@ document.getElementById('current-level').textContent = currentLevel;
 
 // Game state
 let gameState = {
-    isPaused: false,
     score: 0,
     timeElapsed: 0, // Changed from timeRemaining to timeElapsed
     timerInterval: null,
@@ -22,11 +21,11 @@ let gameState = {
 
 // Level configurations
 const levelConfig = {
-    '1': { goal: 20, tapRate: 5000 },
-    '2': { goal: 30, tapRate: 4000 },
-    '3': { goal: 40, tapRate: 3500 },
-    '4': { goal: 50, tapRate: 3000 },
-    '5': { goal: 60, tapRate: 2500 }
+    '1': { goal: 20, tapRate: 4000 },
+    '2': { goal: 30, tapRate: 3500 },
+    '3': { goal: 40, tapRate: 3000 },
+    '4': { goal: 50, tapRate: 2500 },
+    '5': { goal: 60, tapRate: 2000 }
 };
 
 // Initialize game
@@ -64,7 +63,6 @@ function createGameBoard() {
 function startTimer() {
     console.log('startTimer called');
     
-    // Clear any existing timer first
     if (gameState.timerInterval) {
         console.log('Clearing existing interval:', gameState.timerInterval);
         clearInterval(gameState.timerInterval);
@@ -72,7 +70,6 @@ function startTimer() {
     
     gameState.timeElapsed = 0;
     
-    // Check if element exists
     const timerElement = document.getElementById('time-elapsed');
     console.log('Timer element:', timerElement);
     if (!timerElement) {
@@ -83,11 +80,9 @@ function startTimer() {
     updateTimerDisplay();
     
     gameState.timerInterval = setInterval(() => {
-        if (!gameState.isPaused) {
-            gameState.timeElapsed++;
-            console.log('Timer tick:', gameState.timeElapsed);
-            updateTimerDisplay();
-        }
+        gameState.timeElapsed++;
+        console.log('Timer tick:', gameState.timeElapsed);
+        updateTimerDisplay();
     }, 1000);
     
     console.log('Timer started with interval ID:', gameState.timerInterval);
@@ -110,16 +105,6 @@ function updateTimerDisplay() {
 }
 
 // Game control functions
-function pauseGame() {
-    gameState.isPaused = true;
-    document.getElementById('pause-overlay').style.display = 'flex';
-}
-
-function resumeGame() {
-    gameState.isPaused = false;
-    document.getElementById('pause-overlay').style.display = 'none';
-}
-
 function restartLevel() {
     window.location.reload();
 }
@@ -145,14 +130,10 @@ function nextLevel() {
 
 // Start game round
 function startGame() {
-    if (gameState.isPaused) return;
-    
-    // Clear previous round interval if it exists
     if (gameState.gameRoundInterval) {
         clearInterval(gameState.gameRoundInterval);
     }
     
-    // Clear previous blue square timeout if it exists
     if (gameState.blueSquareTimeout) {
         clearTimeout(gameState.blueSquareTimeout);
     }
@@ -193,15 +174,12 @@ function startGame() {
     
     if (isBlue) {
         gameState.squares[randomIndex].classList.add('blue');
-        gameState.targetColor = 'blue'; // Track the color
+        gameState.targetColor = 'blue';
         gameState.colorHistory.push('blue');
-        gameState.blueSquareStartTime = Date.now(); // Record when blue square appears
+        gameState.blueSquareStartTime = Date.now();
         
-        // Set timeout - if blue square not clicked in time, game over
         gameState.blueSquareTimeout = setTimeout(() => {
-            if (!gameState.isPaused) {
-                gameOver();
-            }
+            gameOver();
         }, config.tapRate);
     } else {
         gameState.squares[randomIndex].classList.add('green');
@@ -217,9 +195,7 @@ function startGame() {
     
     // Set up automatic round cycling based on level's tapRate
     gameState.gameRoundInterval = setInterval(() => {
-        if (!gameState.isPaused) {
-            startGame();
-        }
+        startGame();
     }, config.tapRate);
 }
 
@@ -263,8 +239,6 @@ function showMotivation(message, points) {
 
 // Handle square click
 function handleSquareClick(index) {
-    if (gameState.isPaused) return;
-    
     if (index === gameState.targetSquare) {
         // Check if it's the blue square (correct) or green square (wrong)
         if (gameState.targetColor === 'blue') {
@@ -322,6 +296,22 @@ function winLevel() {
     const seconds = gameState.timeElapsed % 60;
     document.getElementById('final-time').textContent = 
         `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Save progress - unlock next level
+    const nextLevel = parseInt(currentLevel) + 1;
+    const currentUnlockedLevel = parseInt(localStorage.getItem('unlockedLevel') || '1');
+    if (nextLevel > currentUnlockedLevel && nextLevel <= 5) {
+        localStorage.setItem('unlockedLevel', nextLevel.toString());
+    }
+    
+    // Hide "Next Level" button if this is level 5
+    const nextButton = document.querySelector('.next-button');
+    if (currentLevel === '5') {
+        nextButton.style.display = 'none';
+    } else {
+        nextButton.style.display = 'block';
+    }
+    
     document.getElementById('win-overlay').style.display = 'flex';
 }
 

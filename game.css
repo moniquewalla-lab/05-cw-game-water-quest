@@ -12,7 +12,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
-    padding: 8px 12px;
+    padding: 8px 20px;
     background: white;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -23,42 +23,28 @@
     margin-right: auto;
 }
 
-.pause-button {
-    background: #2196F3;
-    border: none;
-    border-radius: 8px;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.pause-button:hover {
-    background: #1976D2;
-}
-
-.pause-button img {
-    width: 20px;
-    height: 20px;
-    filter: brightness(0) invert(1);
-}
-
 .level-indicator {
     font-size: 1.1rem;
     font-weight: bold;
-    color: #2196F3;
+    color: #1565C0;
 }
 
 .timer {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     font-size: 1rem;
     font-weight: bold;
     color: #333;
+    /* Ensure no extra space for text below image */
+}
+
+.timer-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+    /* Remove any text spacing */
 }
 
 .timer-icon {
@@ -94,7 +80,7 @@
 .score-value {
     font-size: 1.3rem;
     font-weight: bold;
-    color: #2196F3;
+    color: #1565C0;
 }
 
 .game-board {
@@ -176,7 +162,7 @@
 
 /* Overlay Styles */
 .overlay {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
@@ -200,7 +186,7 @@
 }
 
 .overlay-content h2 {
-    color: #2196F3;
+    color: #1565C0;
     margin: 0 0 20px 0;
     font-size: 1.8rem;
 }
@@ -223,7 +209,7 @@
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.resume-button, .next-button {
+.next-button {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
 }
@@ -235,8 +221,8 @@
 
 .quit-button, .menu-button {
     background: white;
-    color: #2196F3;
-    border: 2px solid #2196F3;
+    color: #1565C0;
+    border: 2px solid #1565C0;
 }
 
 .overlay-button:hover {
@@ -273,7 +259,7 @@
 }
 
 .win-stats span {
-    color: #2196F3;
+    color: #1565C0;
     font-weight: bold;
 }
 
@@ -292,7 +278,7 @@
 .motivation-text {
     font-size: 1.8rem;
     font-weight: bold;
-    color: #2196F3;
+    color: #1565C0;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
     animation: fadeInOut 0.5s ease-in-out;
 }

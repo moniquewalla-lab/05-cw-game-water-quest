@@ -31,7 +31,7 @@
 
 .level-title {
     text-align: center;
-    color: #2196F3;
+    color: #1565C0;
     font-size: 2.5rem;
     margin: 0 0 20px 0;
     font-weight: bold;
@@ -41,7 +41,7 @@
     width: 150px;
     margin: 0 auto 30px;
     border: none;
-    border-top: 3px solid #2196F3;
+    border-top: 3px solid #1565C0;
 }
 
 .game-info {
@@ -57,7 +57,7 @@
 
 .game-info-text span {
     font-weight: bold;
-    color: #2196F3;
+    color: #1565C0;
 }
 
 .game-instructions {
@@ -74,7 +74,7 @@
 }
 
 .blue-text {
-    color: #2196F3;
+    color: #1565C0;
     font-weight: bold;
 }
 
@@ -110,8 +110,8 @@
     width: 100%;
     padding: 15px 30px;
     background: white;
-    color: #2196F3;
-    border: 2px solid #2196F3;
+    color: #1565C0;
+    border: 2px solid #1565C0;
     border-radius: 25px;
     font-size: 1.1rem;
     font-weight: bold;

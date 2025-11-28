@@ -5,49 +5,204 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaderboard - Water Quest Game</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="leaderboard.css">
 </head>
 <body>
     <div id="leaderboard-container">
         <img id="game-logo" src="img/Water-Mania-logo.png" alt="Water Mania Logo">
-        <!-- Make leaderboard-base scrollable -->
-        <div id="leaderboard-base" style="max-height:calc(100vh - 120px); overflow-y:auto; padding-bottom:16px;">
-            <div style="display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:bold; color:#003366; font-family:'Baskerville',serif; margin-top:24px; margin-bottom:16px;">
-                <img src="img/droplet (leaderboard).png" alt="Droplet" style="height:57px; width:41.45px; margin-right:12px;">
-                LeaderBoard
-                <img src="img/droplet (leaderboard).png" alt="Droplet" style="height:57px; width:41.45px; margin-left:12px;">
+        
+        <div id="leaderboard-content">
+            <div class="leaderboard-header">
+                <div class="leaderboard-title">
+                    <img src="img/droplet (leaderboard).png" alt="Droplet" class="leaderboard-droplet">
+                    LeaderBoard
+                    <img src="img/droplet (leaderboard).png" alt="Droplet" class="leaderboard-droplet">
+                </div>
             </div>
-            <!-- Leaderboard content goes here -->
-            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
-                <img src="img/1st place.png" alt="1st Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
-                <span style="margin-left:73px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Jasmine</span>
-                <span style="display:inline-block; width:21px;"></span>
-                <span style="font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">21s</span>
-            </div>
-            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
-                <img src="img/2nd place.png" alt="2nd Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
-                <span style="margin-left:53px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Colby</span>
-                <span style="display:inline-block; width:21px;"></span>
-                <span style="margin-left:40px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">23s</span>
-            </div>
-            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
-                <img src="img/3rd place.png" alt="3rd Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
-                <span style="margin-left:53px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Hope</span>
-                <span style="display:inline-block; width:21px;"></span>
-                <span style="margin-left:40px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">25s</span>
-            </div>
-            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
-                <img src="img/4th place.png" alt="4th Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
-                <span style="margin-left:53px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Hannah</span>
-                <span style="display:inline-block; width:21px;"></span>
-                <span style="margin-left:40px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">36s</span>
-            </div>
-            <div style="width:344px; height:87.4px; background:rgba(255, 201, 7, 0.3); border:2px solid #FFC907; border-radius:16px; margin:20px auto 0 auto; display:flex; align-items:center; justify-content:center; position:relative;">
-                <img src="img/5th place.png" alt="5th Place" style="height:64px; width:auto; position:absolute; left:6px; align-self:center;">
-                <span style="margin-left:53px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">Andrew</span>
-                <span style="display:inline-block; width:21px;"></span>
-                <span style="margin-left:40px; font-size:40px; font-weight:bold; color:#003366; font-family:'Baskerville',serif;">40s</span>
+            
+            <div class="leaderboard-list">
+                <div class="leaderboard-item highlight">
+                    <img src="img/1st place.png" alt="1st Place" class="leaderboard-rank-icon">
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Jasmine</div>
+                        <div class="leaderboard-level">Level 5</div>
+                    </div>
+                    <div class="leaderboard-time">21s</div>
+                </div>
+                
+                <div class="leaderboard-item highlight">
+                    <img src="img/2nd place.png" alt="2nd Place" class="leaderboard-rank-icon">
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Colby</div>
+                        <div class="leaderboard-level">Level 5</div>
+                    </div>
+                    <div class="leaderboard-time">23s</div>
+                </div>
+                
+                <div class="leaderboard-item highlight">
+                    <img src="img/3rd place.png" alt="3rd Place" class="leaderboard-rank-icon">
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Hope</div>
+                        <div class="leaderboard-level">Level 4</div>
+                    </div>
+                    <div class="leaderboard-time">25s</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">4</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Hannah</div>
+                        <div class="leaderboard-level">Level 3</div>
+                    </div>
+                    <div class="leaderboard-time">36s</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">5</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Andrew</div>
+                        <div class="leaderboard-level">Level 3</div>
+                    </div>
+                    <div class="leaderboard-time">40s</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">6</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Sarah</div>
+                        <div class="leaderboard-level">Level 2</div>
+                    </div>
+                    <div class="leaderboard-time">45s</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">7</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Michael</div>
+                        <div class="leaderboard-level">Level 2</div>
+                    </div>
+                    <div class="leaderboard-time">52s</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">8</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Emma</div>
+                        <div class="leaderboard-level">Level 2</div>
+                    </div>
+                    <div class="leaderboard-time">58s</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">9</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">David</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:05</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">10</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Olivia</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:12</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">11</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">James</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:18</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">12</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Sophia</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:25</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">13</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Liam</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:32</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">14</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Isabella</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:38</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">15</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Noah</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:45</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">16</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Ava</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:52</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">17</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Ethan</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">1:58</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">18</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Mia</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">2:05</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">19</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Lucas</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">2:12</div>
+                </div>
+                
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank-number">20</div>
+                    <div class="leaderboard-player">
+                        <div class="leaderboard-name">Charlotte</div>
+                        <div class="leaderboard-level">Level 1</div>
+                    </div>
+                    <div class="leaderboard-time">2:20</div>
+                </div>
             </div>
         </div>
+        
         <div id="nav-bar">
             <div class="nav-item home"><img src="img/home-line.png" alt="Home"></div>
             <div class="nav-separator"></div>
