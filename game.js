@@ -16,7 +16,8 @@ let gameState = {
     targetSquare: null,
     targetColor: null, // Add this to track the color
     squares: [],
-    colorHistory: [] // Add this to track color history
+    colorHistory: [], // Add this to track color history
+    hasWon: false // Add this to prevent actions after winning
 };
 
 // Level configurations
@@ -130,6 +131,11 @@ function nextLevel() {
 
 // Start game round
 function startGame() {
+    // Don't start a new round if the game has been won
+    if (gameState.hasWon) {
+        return;
+    }
+    
     if (gameState.gameRoundInterval) {
         clearInterval(gameState.gameRoundInterval);
     }
@@ -179,6 +185,7 @@ function startGame() {
         gameState.blueSquareStartTime = Date.now();
         
         gameState.blueSquareTimeout = setTimeout(() => {
+            if (gameState.hasWon) return; // Guard against game over after winning
             gameOver();
         }, config.tapRate);
     } else {
@@ -195,6 +202,7 @@ function startGame() {
     
     // Set up automatic round cycling based on level's tapRate
     gameState.gameRoundInterval = setInterval(() => {
+        if (gameState.hasWon) return; // Guard against new rounds after winning
         startGame();
     }, config.tapRate);
 }
@@ -239,6 +247,11 @@ function showMotivation(message, points) {
 
 // Handle square click
 function handleSquareClick(index) {
+    // Ignore clicks if the game has been won
+    if (gameState.hasWon) {
+        return;
+    }
+    
     if (index === gameState.targetSquare) {
         // Check if it's the blue square (correct) or green square (wrong)
         if (gameState.targetColor === 'blue') {
@@ -277,6 +290,8 @@ function handleSquareClick(index) {
             
             if (gameState.score >= config.goal) {
                 console.log('Win condition met!'); // Debug log
+                // Set hasWon flag immediately to prevent any further game actions
+                gameState.hasWon = true;
                 // Clear intervals BEFORE calling winLevel to prevent new rounds
                 if (gameState.gameRoundInterval) {
                     clearInterval(gameState.gameRoundInterval);
@@ -289,7 +304,9 @@ function handleSquareClick(index) {
             }
             
             // Only start a new game if we haven't won
-            startGame();
+            if (!gameState.hasWon) {
+                startGame();
+            }
         } else {
             // Wrong tap - green square
             gameOver();
@@ -302,6 +319,7 @@ function handleSquareClick(index) {
 
 // Win condition
 function winLevel() {
+    console.log('winLevel() called'); // DEBUG
     clearInterval(gameState.timerInterval);
     clearInterval(gameState.gameRoundInterval);
     clearTimeout(gameState.blueSquareTimeout);
@@ -311,8 +329,8 @@ function winLevel() {
     document.getElementById('final-time').textContent = 
         `${minutes}:${seconds.toString().padStart(2, '0')}`;
     
-    // Mark current level as completed
-    markLevelCompleted(parseInt(currentLevel));
+    // TODO: Implement these functions later
+    // markLevelCompleted(parseInt(currentLevel));
     
     // Save progress - unlock next level
     const nextLevel = parseInt(currentLevel) + 1;
@@ -321,10 +339,9 @@ function winLevel() {
         localStorage.setItem('unlockedLevel', nextLevel.toString());
     }
     
-    // Check achievements
-    checkSpeedDemonAchievement(gameState.timeElapsed);
-    // Note: Perfect score achievement would need tracking of mistakes
-    checkWaterMasterAchievement();
+    // TODO: Implement achievement checking later
+    // checkSpeedDemonAchievement(gameState.timeElapsed);
+    // checkWaterMasterAchievement();
     
     // Hide "Next Level" button if this is level 5
     const nextButton = document.querySelector('.next-button');
@@ -334,11 +351,20 @@ function winLevel() {
         nextButton.style.display = 'block';
     }
     
-    document.getElementById('win-overlay').style.display = 'flex';
+    const overlay = document.getElementById('win-overlay');
+    console.log('Overlay element:', overlay); // DEBUG
+    console.log('Setting display to flex'); // DEBUG
+    overlay.style.display = 'flex';
+    console.log('Overlay display after setting:', overlay.style.display); // DEBUG
 }
 
 // Game over condition
 function gameOver() {
+    // Don't trigger game over if the game has been won
+    if (gameState.hasWon) {
+        return;
+    }
+    
     clearInterval(gameState.timerInterval);
     clearInterval(gameState.gameRoundInterval); // Clear round interval
     clearTimeout(gameState.blueSquareTimeout); // Clear blue square timeout

@@ -156,6 +156,12 @@
     z-index: 2;
 }
 
+.lock-icon {
+    width: 32px;
+    height: 32px;
+    opacity: 0.6;
+}
+
 .play-icon {
     font-size: 1.5rem;
     color: #4CAF50;
@@ -171,26 +177,6 @@
         transform: scale(1.2);
         opacity: 0.8;
     }
-}
-
-.lock-icon-small {
-    width: 28px;
-    height: 28px;
-    opacity: 0.5;
-}
-
-/* Lock Icon Styling */
-.lock-icon {
-    font-size: 1.5rem;
-    opacity: 0.6;
-}
-
-.level-card.locked .lock-icon {
-    display: inline-block;
-}
-
-.level-card.unlocked .lock-icon {
-    display: none;
 }
 
 /* Scrollbar Styling */
