@@ -42,6 +42,16 @@
         document.querySelector('.nav-item.profile').onclick = function() {
             window.location.href = 'profile.html';
         };
+
+        // Initialize completed levels for testing (levels 2-5)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set levels 2-5 as completed if not already set
+            let levelsCompleted = JSON.parse(localStorage.getItem('levelsCompleted') || '[]');
+            if (levelsCompleted.length === 0) {
+                levelsCompleted = [2, 3, 4, 5];
+                localStorage.setItem('levelsCompleted', JSON.stringify(levelsCompleted));
+            }
+        });
     </script>
 </body>
 </html>

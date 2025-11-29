@@ -270,12 +270,26 @@ function handleSquareClick(index) {
             gameState.score += pointsEarned;
             document.getElementById('score').textContent = gameState.score;
             
+            console.log('Score updated:', gameState.score); // Debug log
+            
             const config = levelConfig[currentLevel] || levelConfig['1'];
+            console.log('Checking win condition:', gameState.score, 'vs goal:', config.goal); // Debug log
+            
             if (gameState.score >= config.goal) {
+                console.log('Win condition met!'); // Debug log
+                // Clear intervals BEFORE calling winLevel to prevent new rounds
+                if (gameState.gameRoundInterval) {
+                    clearInterval(gameState.gameRoundInterval);
+                }
+                if (gameState.blueSquareTimeout) {
+                    clearTimeout(gameState.blueSquareTimeout);
+                }
                 winLevel();
-            } else {
-                startGame(); // Start new round
+                return; // Exit the function to prevent startGame from being called
             }
+            
+            // Only start a new game if we haven't won
+            startGame();
         } else {
             // Wrong tap - green square
             gameOver();
@@ -289,13 +303,16 @@ function handleSquareClick(index) {
 // Win condition
 function winLevel() {
     clearInterval(gameState.timerInterval);
-    clearInterval(gameState.gameRoundInterval); // Clear round interval
-    clearTimeout(gameState.blueSquareTimeout); // Clear blue square timeout
+    clearInterval(gameState.gameRoundInterval);
+    clearTimeout(gameState.blueSquareTimeout);
     document.getElementById('final-score').textContent = gameState.score;
     const minutes = Math.floor(gameState.timeElapsed / 60);
     const seconds = gameState.timeElapsed % 60;
     document.getElementById('final-time').textContent = 
         `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Mark current level as completed
+    markLevelCompleted(parseInt(currentLevel));
     
     // Save progress - unlock next level
     const nextLevel = parseInt(currentLevel) + 1;
@@ -303,6 +320,11 @@ function winLevel() {
     if (nextLevel > currentUnlockedLevel && nextLevel <= 5) {
         localStorage.setItem('unlockedLevel', nextLevel.toString());
     }
+    
+    // Check achievements
+    checkSpeedDemonAchievement(gameState.timeElapsed);
+    // Note: Perfect score achievement would need tracking of mistakes
+    checkWaterMasterAchievement();
     
     // Hide "Next Level" button if this is level 5
     const nextButton = document.querySelector('.next-button');

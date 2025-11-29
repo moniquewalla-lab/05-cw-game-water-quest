@@ -133,10 +133,14 @@
 
 .game-square.blue {
     background: #2196F3; /* Blue color for target */
+    border-color: #00A8E8;
+    border-width: 3px;
 }
 
 .game-square.green {
     background: #4CAF50; /* Green color for wrong choice */
+    border-color: #78AF3C;
+    border-width: 3px;
 }
 
 .game-placeholder {

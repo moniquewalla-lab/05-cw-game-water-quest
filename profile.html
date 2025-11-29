@@ -104,21 +104,25 @@
             <div class="achievements-section">
                 <h3>Achievements</h3>
                 <div class="achievements-list">
-                    <div class="achievement-badge">
+                    <div class="achievement-badge locked" id="first-win-badge">
                         <div class="badge-icon">🏆</div>
                         <div class="badge-name">First Win</div>
+                        <div class="badge-description">Complete your first level</div>
                     </div>
-                    <div class="achievement-badge locked">
+                    <div class="achievement-badge locked" id="speed-demon-badge">
                         <div class="badge-icon">⚡</div>
                         <div class="badge-name">Speed Demon</div>
+                        <div class="badge-description">Complete any level in under 30 seconds</div>
                     </div>
-                    <div class="achievement-badge locked">
+                    <div class="achievement-badge locked" id="perfect-score-badge">
                         <div class="badge-icon">🎯</div>
                         <div class="badge-name">Perfect Score</div>
+                        <div class="badge-description">Complete any level with 100% accuracy</div>
                     </div>
-                    <div class="achievement-badge locked">
+                    <div class="achievement-badge locked" id="water-master-badge">
                         <div class="badge-icon">💧</div>
                         <div class="badge-name">Water Master</div>
+                        <div class="badge-description">Complete all 5 levels</div>
                     </div>
                 </div>
             </div>
@@ -135,6 +139,7 @@
         </div>
     </div>
 
+    <script src="script.js"></script>
     <script>
         // Navigation click handlers
         document.querySelector('.nav-item.home').onclick = function() {
@@ -149,6 +154,63 @@
         document.querySelector('.nav-item.charitywater').onclick = function() {
             window.location.href = 'charitywater.html';
         };
+
+        // Load and display achievements
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstWinBadge = document.getElementById('first-win-badge');
+            const speedDemonBadge = document.getElementById('speed-demon-badge');
+            const perfectScoreBadge = document.getElementById('perfect-score-badge');
+            const waterMasterBadge = document.getElementById('water-master-badge');
+            
+            // Check if achievements are unlocked
+            let achievements = JSON.parse(localStorage.getItem('achievements') || '{}');
+            
+            if (achievements['first-win']?.unlocked) {
+                firstWinBadge.classList.remove('locked');
+            } else {
+                firstWinBadge.classList.add('locked');
+            }
+            
+            if (achievements['speed-demon']?.unlocked) {
+                speedDemonBadge.classList.remove('locked');
+            } else {
+                speedDemonBadge.classList.add('locked');
+            }
+            
+            if (achievements['perfect-score']?.unlocked) {
+                perfectScoreBadge.classList.remove('locked');
+            } else {
+                perfectScoreBadge.classList.add('locked');
+            }
+            
+            if (achievements['water-master']?.unlocked) {
+                waterMasterBadge.classList.remove('locked');
+            } else {
+                waterMasterBadge.classList.add('locked');
+            }
+
+            // Load level progress from localStorage
+            const levelsCompleted = JSON.parse(localStorage.getItem('levelsCompleted') || '[]');
+            const progressItems = document.querySelectorAll('.progress-item');
+            
+            progressItems.forEach((item, index) => {
+                const levelNumber = index + 1;
+                const isCompleted = levelsCompleted.includes(levelNumber);
+                const percentage = isCompleted ? 100 : 0;
+                
+                const percentageSpan = item.querySelector('.progress-percentage');
+                const progressFill = item.querySelector('.progress-fill');
+                
+                percentageSpan.textContent = percentage + '%';
+                progressFill.style.width = percentage + '%';
+            });
+
+            // Update levels completed stat
+            const levelsCompletedStat = document.querySelector('.stat-card:nth-child(4) .stat-value');
+            if (levelsCompletedStat) {
+                levelsCompletedStat.textContent = levelsCompleted.length + '/5';
+            }
+        });
     </script>
 </body>
 </html>

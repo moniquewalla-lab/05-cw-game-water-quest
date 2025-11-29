@@ -263,6 +263,17 @@
     color: #333;
 }
 
+.badge-description {
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.achievement-badge.locked .badge-description {
+    color: #999;
+}
+
 @media (max-width: 480px) {
     .stats-grid {
         grid-template-columns: 1fr;
