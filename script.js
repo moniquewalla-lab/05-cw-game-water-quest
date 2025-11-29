@@ -1,54 +1,52 @@
-// Game configuration and state variables
-const GOAL_CANS = 25;        // Total items needed to collect
-let currentCans = 0;         // Current number of items collected
-let gameActive = false;      // Tracks if game is currently running
-let spawnInterval;          // Holds the interval for spawning items
+// Level unlocking and achievement functions
 
-// Creates the 3x3 game grid where items will appear
-function createGrid() {
-  const grid = document.querySelector('.game-grid');
-  grid.innerHTML = ''; // Clear any existing grid cells
-  for (let i = 0; i < 9; i++) {
-    const cell = document.createElement('div');
-    cell.className = 'grid-cell'; // Each cell represents a grid square
-    grid.appendChild(cell);
-  }
+function markLevelCompleted(level) {
+    let levelsCompleted = JSON.parse(localStorage.getItem('levelsCompleted') || '[]');
+    if (!levelsCompleted.includes(level)) {
+        levelsCompleted.push(level);
+        localStorage.setItem('levelsCompleted', JSON.stringify(levelsCompleted));
+    }
+    
+    // Check for First Win achievement
+    if (levelsCompleted.length === 1) {
+        unlockAchievement('first-win');
+    }
 }
 
-// Ensure the grid is created when the page loads
-createGrid();
-
-// Spawns a new item in a random grid cell
-function spawnWaterCan() {
-  if (!gameActive) return; // Stop if the game is not active
-  const cells = document.querySelectorAll('.grid-cell');
-  
-  // Clear all cells before spawning a new water can
-  cells.forEach(cell => (cell.innerHTML = ''));
-
-  // Select a random cell from the grid to place the water can
-  const randomCell = cells[Math.floor(Math.random() * cells.length)];
-
-  // Use a template literal to create the wrapper and water-can element
-  randomCell.innerHTML = `
-    <div class="water-can-wrapper">
-      <div class="water-can"></div>
-    </div>
-  `;
+function unlockAchievement(achievementId) {
+    let achievements = JSON.parse(localStorage.getItem('achievements') || '{}');
+    if (!achievements[achievementId]) {
+        achievements[achievementId] = {
+            unlocked: true,
+            date: new Date().toISOString()
+        };
+        localStorage.setItem('achievements', JSON.stringify(achievements));
+    }
 }
 
-// Initializes and starts a new game
-function startGame() {
-  if (gameActive) return; // Prevent starting a new game if one is already active
-  gameActive = true;
-  createGrid(); // Set up the game grid
-  spawnInterval = setInterval(spawnWaterCan, 1000); // Spawn water cans every second
+function checkSpeedDemonAchievement(timeInSeconds) {
+    if (timeInSeconds <= 30) {
+        unlockAchievement('speed-demon');
+    }
 }
 
-function endGame() {
-  gameActive = false; // Mark the game as inactive
-  clearInterval(spawnInterval); // Stop spawning water cans
+function checkWaterMasterAchievement() {
+    const levelsCompleted = JSON.parse(localStorage.getItem('levelsCompleted') || '[]');
+    if (levelsCompleted.length >= 5) {
+        unlockAchievement('water-master');
+    }
 }
 
-// Set up click handler for the start button
-document.getElementById('start-game').addEventListener('click', startGame);
+// Add click handler for level 1 container
+document.addEventListener('DOMContentLoaded', function() {
+    const level1Container = document.querySelector('#level1-container');
+    
+    if (level1Container) {
+        level1Container.onclick = function() {
+            window.location.href = 'level-start.html?level=1';
+        };
+        
+        // Add pointer cursor to indicate it's clickable
+        level1Container.style.cursor = 'pointer';
+    }
+});
